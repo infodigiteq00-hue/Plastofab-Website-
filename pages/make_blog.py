@@ -28,44 +28,6 @@ POSTS = [
 <h2>What it means for you</h2>
 <p>Fewer joints mean fewer places for a leak to start, fewer welds to inspect, and equipment that stays in service longer between repairs. It is the same tank on your drawing, built to last.</p>
 '''),
- ('choosing-a-thermoplastic', 'Materials', 'PP, HDPE, PVC or PVDF? Choosing a thermoplastic for your chemical',
-  'The material decides how long equipment survives the chemical inside it. Here is how we think about the choice.',
-  ('assets/materials/sheets.webp', 1536, 1024), 'Stacks of thermoplastic sheet in several materials (illustration)', '''
-<p>No single plastic is right for every duty. The choice depends on what the equipment will hold, how hot it gets, and the loads it has to carry. These are the materials we weld most often, and where each one fits.</p>
-<h2>PP-H: polypropylene</h2>
-<p>Resistant to a wide range of acids, alkalis and salt solutions, and rigid enough for tanks and vessels. It is our most common choice for storage and process tanks, scrubbers and ducting.</p>
-<h2>HDPE: high-density polyethylene</h2>
-<p>Tough, impact-resistant and chemically inert. A natural choice for effluent treatment and large storage tanks.</p>
-<h2>PVC-U and CPVC</h2>
-<p>PVC-U is rigid, with high mechanical strength, for structural tanks and pipes. CPVC keeps its strength at higher temperatures than PVC-U, for hot process liquids.</p>
-<h2>PVDF and ECTFE</h2>
-<p>Fluoropolymers for the hardest duties: strong acids, halogens, chlorine and higher temperatures, where the standard plastics are not enough.</p>
-<h2>When one material is not enough</h2>
-<p>When the chemical calls for a thermoplastic but the equipment is large, or carries high loads, we put a thermoplastic liner inside a glass-fibre reinforced shell. That is a dual laminate: <a href="blog-dual-laminate.html">how it works</a>.</p>
-<aside class="post__note"><b>What we need to know</b>The chemical and its concentration, and anything else in the stream; the operating temperature and its peaks; any pressure or vacuum; the size, and whether it stands indoors or outdoors.</aside>
-<p>Send us those, and we will recommend the material, and the construction, that will last. You can also <a href="materials.html">compare the materials</a> we build with.</p>
-'''),
- ('dual-laminate', 'Materials', 'Dual laminate: a thermoplastic liner with an FRP backbone',
-  'Chemical resistance on the inside, strength on the outside. Why large equipment is often built from two materials in one wall.',
-  ('assets/materials/frp.webp', 1254, 1254), 'A dual-laminate wall in cross-section, beside glass-fibre roving (illustration)', '''
-<p>Thermoplastics such as PP, PVC and PVDF stand up to aggressive chemicals, but on their own they are not always strong or stiff enough for large tanks, tall scrubbers or equipment under load. Glass-fibre reinforced plastic (FRP) is strong and light, but its resin is not the best barrier against every chemical. A dual laminate puts each material where it works best.</p>
-<h2>How the wall is built</h2>
-<ol>
-<li><b>The thermoplastic liner.</b> The only part that touches the chemical, welded into a leak-tight shell.</li>
-<li><b>A bonding layer</b> that ties the liner to the laminate.</li>
-<li><b>The glass-fibre laminate.</b> Glass fibre in polyester or vinyl ester resin, wound or laid over the liner, carries the load.</li>
-<li><b>An outer, resin-rich surface</b> that protects the laminate.</li>
-</ol>
-<h2>The common pairings</h2>
-<ul>
-<li><b>PP-FRP:</b> a polypropylene liner with an FRP shell.</li>
-<li><b>PVC-FRP:</b> PVC's chemical resistance on the inside, FRP's strength outside.</li>
-<li><b>PVDF-FRP:</b> a PVDF liner for extreme chemical service.</li>
-</ul>
-<aside class="post__note"><b>In short</b>The liner resists the chemical; the FRP carries the load. Together they are light, strong and corrosion-proof.</aside>
-<h2>Where it pays off</h2>
-<p>Large storage and process tanks, scrubbers and ducting, anywhere the chemical needs a thermoplastic and the size or the loads need more strength than the thermoplastic alone can give. The equipment is easier to move, lift and install than metal equipment for the same duty. See all the <a href="materials.html">materials we build with</a>.</p>
-'''),
  ('how-a-wet-scrubber-works', 'Scrubbing systems', 'How a wet scrubber cleans acid fumes',
   'Inside a packed-bed scrubber: what happens to the fumes between the inlet and the clean air at the top.',
   'wix/scrubbing-system/01', 'PP scrubber columns with their blowers', '''

@@ -49,13 +49,13 @@ Every topic on plasto-fab.com and the Wix site has its own page, each with its o
 | Sewage Treatment | `water-treatment.html` | A dark underwater page: light rays and bubbles, three glasses of water clearing (raw → EC → settled), the six-step treatment path traced by a droplet, gauges, a 20 KLD example table, the 12 installed plants with their capacities, and a photo strip |
 | Materials | `materials.html` | A fanned deck of material samples; a table of 12 tiles that look like the real sheet (PP satin, HDPE gloss, PVC matte, glass-fibre twill for FRP, dual laminates with the liner over the FRP), CSS textures only (`.tex-*` in `css/pages.css`: each sets `--c1`/`--c2` and `--gloss`); a dual-laminate wall that explodes into its layers |
 | Fabrication | `fabrication.html` | The main page: a hero of slowly changing shop photos; turnkey systems as a photo bento; the job step by step (the stepper); fewer joints drawn out; the works, machines and a photo strip; DVS, Wegener & Widos, ISO and testing; the materials as swatches; field service |
-| About Us | `about.html` | A giant 1992; a scroll panorama of the works; the founder and Jhannu Pandya; a night map of NH 48 that draws itself out of Ankleshwar; what we do as a stepper (material, design, manufacturing, inspect, dispatch); mission, vision and values; figures that count up |
+| About Us | `about.html` | A giant 1992; a scroll panorama of the works; the founder and Jhanu Pandya; "Where we come from", a timeline from the first shed to the next generation with an archive strip (`assets/pages/history/`, from the client's Drive OLD:ARCHIVAL folder); a night map of NH 48 that draws itself out of Ankleshwar; what we do as a stepper (material, design, manufacturing, inspect, dispatch); mission, vision and values; figures that count up |
 | Clients | `clients.html` | Big counters; a wall of 28 logos that turn in tile by tile, in colour on hover |
-| Careers | `careers.html` | Drifting values words, team photos and a CV form |
+| Careers | `careers.html` | Drifting values words, a pencil-sketch team illustration (`assets/pages/careers/`, made in ChatGPT; more were planned) and a CV form |
 | Contact Us | `contact.html` | A live "Open now / Closed" panel in India time; works address with a map link; phone numbers and emails; a form |
 | Get a Quote | `quote.html` | A five-step wizard (industry, project, material, size, you) |
 | Downloads | `downloads.html` | Their four PDFs as cards with fanned page previews |
-| Notable Projects | `projects.html`, `blog-*.html` | The blog: six articles from the works, each on its own page, with a topic filter. Written from `pages/make_blog.py` (run it, then `build-pages.py`) |
+| Notable Projects | `projects.html`, `blog-*.html` | The blog: four articles from the works (the thermoplastic-choice and dual-laminate ones were removed on request; more projects to come), each on its own page, with a topic filter. Written from `pages/make_blog.py` (run it, then `build-pages.py`) |
 | Not found | `404.html` | Shown by Cloudflare for any broken link: an outlined 404 and quick links to the main pages |
 
 **Forms:**
@@ -136,3 +136,10 @@ Some copy was written for this site and should be reviewed before going live:
 - the industry tiles, the four Why-choose-us points on the home page, the process steps and the materials descriptions
 - the 20 KLD sewage plant example table, which is an illustration built from their STP brochure
 - the short headings on the inner pages
+
+## Notes from the 2026-12 client round
+
+- Products: tanks are two sections, Thermoplastic Tanks (`#thermo-tanks`, PP/HDPE and pickling photos) and FRP Tanks (`#frp-tanks`, PP+FRP and PVDF+FRP), photos in `assets/pages/drive/`, registered in `assets/pages/manifest.json`. The green reaction vessel (`wix/reaction-vessels/01`) is banned in `pages/pagedata.py`.
+- Fabrication: under "12,000 sq ft of fabrication" the photo strip is now a partners band (SIMONA sheet, Wegener and Widos machines, DVS standard). SIMONA comes from the sheet printing on a client tank photo: confirm the full list with the client.
+- The lightbox caps photos at the screen height, so tall photos are never cut off.
+- Source photos from the client's Drive were downloaded to `~/Downloads/plastofab-drive/` with gdown.

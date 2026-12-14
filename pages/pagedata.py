@@ -12,11 +12,15 @@ CLIENTS = ['Thermax', 'Jubilant Life Sciences', 'Asian Paints', 'Glenmark', 'Anu
 
 # the catalogue: (anchor, name, tone, kicker, text, facts, items, photo folders or single photos)
 CATALOGUE = [
-    ('storage', 'FRP or Thermoplastic Tanks', '#d8a400', 'Tanks for liquids and gases',
-     ['Storage tanks and process vessels serve many industrial uses, so each has to meet different requirements. We make a wide range for storing liquids and gases, entirely in FRP or in thermoplastic, as the client needs.',
-      'Pickling tanks process metal surface treatment: the metal is immersed in pickling acid to take the scale and rust off.'],
-     [('Made to measure', 'for liquids and gases'), ('Double wall', 'with leakage monitoring')],
-     ['Pickling tanks', 'PP / HDPE tanks', 'PP / FRP tanks', 'PP & HDPE spiral tanks'], ['wix/storage-tanks']),
+    ('thermo-tanks', 'Thermoplastic Tanks', '#6b7a8c', 'PP · HDPE · PVC · PVDF',
+     ['Tanks welded from engineering thermoplastic sheet, round or rectangular, from small day tanks to tall vertical storage, in the polymer that suits the chemical.',
+      'Pickling tanks for metal surface treatment, where the metal is immersed in acid to take the scale and rust off, are ribbed rectangular PP tanks built the same way.'],
+     [('Welded to DVS', '2207–2208'), ('Round or rectangular', 'made to measure'), ('Double wall', 'with leakage monitoring')],
+     ['PP / HDPE storage tanks', 'Spiral-wound tanks', 'Pickling tanks', 'Day and dosing tanks'], ['drive/thermo-tanks']),
+    ('frp-tanks', 'FRP Tanks', '#d8a400', 'Glass-fibre reinforced',
+     ['FRP and dual-laminate tanks: a PP, PVC or PVDF liner for chemical resistance, wound and laid up in glass-fibre reinforced plastic for strength, vertical or horizontal.'],
+     [('Dual laminate', 'thermoplastic liner, FRP shell'), ('Light and strong', 'for large volumes'), ('Any resin', 'polyester or vinyl ester')],
+     ['PP + FRP tanks', 'PVDF + FRP tanks', 'Vertical and horizontal tanks', 'Conical-bottom tanks'], ['drive/frp-tanks']),
     ('scrubbers', 'Scrubbing Systems', '#2f6db5', 'Pollution control',
      ['Scrubbers and columns are pollution-control equipment: they remove particles and gases from industrial exhaust streams.',
       'We supply them as turnkey units, with the fans, mist eliminators and ducting they need.'],
@@ -51,12 +55,12 @@ CATALOGUE = [
 
 
 # the photo each category leads with (its most typical piece), then the rest
-LEAD = {'wix/storage-tanks': ['21', '18', '12', '19', '00'], 'wix/scrubbing-system': ['01', '00', '02'], 'wix/reaction-vessels': ['01', '04', '03'],
+LEAD = {'wix/storage-tanks': ['21', '18', '12', '19', '00'], 'wix/scrubbing-system': ['01', '00', '02'], 'wix/reaction-vessels': ['04', '03'],
         'wix/vacuum-receiver': ['04', '05', '00'], 'wix/centrifugal-blower': ['00', '01', '03'], 'wix/ducting': ['05', '01', '04']}
 
 
 # photos the client asked us not to use anywhere (sheet bending, shell rolling/welding, the site inspection)
-BANNED = {'wix/home/08', 'wix/home/09', 'wix/home/13', 'wix/home/22', 'wix/home/23', 'wix/sewage-plant/03'}
+BANNED = {'wix/home/08', 'wix/home/09', 'wix/home/13', 'wix/home/22', 'wix/home/23', 'wix/sewage-plant/03', 'wix/reaction-vessels/01'}
 
 
 def photos(man, folder):

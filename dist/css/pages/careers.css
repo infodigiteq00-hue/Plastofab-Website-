@@ -20,3 +20,8 @@
 .ca-apply__copy a { color: var(--blue); font-weight: 500; }
 @media (max-width: 1000px) { .ca-life__grid, .ca-apply__grid { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .words p { animation: none; } }
+
+/* a single illustration in place of the three photos */
+.ca-life__photos--one { height: auto; }
+.ca-life__photos.ca-life__photos--one img:nth-child(1) { position: static; display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; }
+.ca-life__photos.ca-life__photos--one:hover img:nth-child(1) { transform: none; }
