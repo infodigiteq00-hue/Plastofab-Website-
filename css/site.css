@@ -248,6 +248,7 @@ main, .site-footer { position: relative; z-index: 1; }
 .sheet--photo { --sw: clamp(300px, 32vw, 460px); height: calc(var(--sw) * .8); margin: calc(var(--sw) * -.4) 0 0 calc(var(--sw) * -.5); }
 .sheet--photo .sheet__paper { padding: 0; background: #fff; }
 .sheet--photo .sheet__paper img { position: absolute; inset: 10px; width: calc(100% - 20px); height: calc(100% - 20px); object-fit: cover; border-radius: 6px; }
+.sheet--draw .sheet__paper img { object-fit: contain; }   /* a drawing is shown whole, on the white card */
 @media (max-width: 900px) { .sheet--photo { --sw: min(76vw, 40svh); } }
 .sheet--badge .sheet__paper { background: radial-gradient(circle at 50% 38%, #fff, #eef3f8 70%); }
 .sheet--badge .sheet__paper img { width: 74%; height: auto; border-radius: 50%; box-shadow: 0 20px 40px -20px rgba(13, 20, 36, .45); }

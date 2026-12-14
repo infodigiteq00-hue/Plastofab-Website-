@@ -431,6 +431,7 @@ async function init() {
   const thermoBox = thermo.querySelector('.mat__tank'), frpBox = frp.querySelector('.mat__tank');
   const matItems = Array.prototype.slice.call(thermo.querySelectorAll('[data-mat]'));
   const welcomePre = document.querySelector('.welcome__pre');
+  const statementSub = document.querySelector('.statement__sub');   // the horizon tank must sit below this line
 
   const pinned = el => clamp(-el.getBoundingClientRect().top / Math.max(1, el.offsetHeight - vh));
   const arriving = el => clamp(1 - el.getBoundingClientRect().top / vh);
@@ -497,7 +498,9 @@ async function init() {
     // the head spans much of the width, low enough that the manway stays below the statement
     const hS = (narrow ? Math.min(vw * 0.3, vh * 0.17) : Math.min(vw * 0.13, vh * 0.22)) / R * unit;
     S = mix(S, hS, atH);
-    toWorld(cx, vh * (narrow ? 0.62 : 0.56), tmp).y -= TOP * hS;
+    // its top just under the statement's last line, so big screens and big type never overlap it
+    const subB = statementSub ? statementSub.getBoundingClientRect().bottom : 0;
+    toWorld(cx, Math.max(vh * (narrow ? 0.62 : 0.56), subB + 36), tmp).y -= TOP * hS;
     P.lerp(tmp, atH);
     turn += atH * 0.25;
 
