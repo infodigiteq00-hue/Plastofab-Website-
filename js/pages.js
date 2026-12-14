@@ -102,6 +102,18 @@
     show(start || 0);
     lb.querySelector('.lb__close').focus();
   };
+  // the journey spine on About fills as the reader goes down it
+  var jr = document.querySelector('[data-journey]');
+  if (jr) {
+    var jrQ = 0, jrDraw = function () {
+      jrQ = 0;
+      var r = jr.getBoundingClientRect(), mid = window.innerHeight * 0.6;
+      jr.style.setProperty('--jr', Math.min(1, Math.max(0, (mid - r.top) / r.height)).toFixed(4));
+    };
+    window.addEventListener('scroll', function () { if (!jrQ) jrQ = requestAnimationFrame(jrDraw); }, { passive: true });
+    jrDraw();
+  }
+
   // any element with data-lightbox='[...]' (JSON) opens its album
   document.addEventListener('click', function (e) {
     var el = e.target.closest('[data-lightbox]');

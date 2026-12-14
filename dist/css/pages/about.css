@@ -92,32 +92,44 @@
   .ab-route__map { max-width: 520px; width: 100%; justify-self: center; }
 }
 
-/* ── where we come from: a timeline from the first shed to the next generation ── */
-.hist__head { max-width: 760px; margin-bottom: clamp(34px, 5vw, 64px); }
-.hist__head .lede { margin-top: 18px; }
-.hist { list-style: none; margin: 0; padding: 0; position: relative; }
-.hist::before { content: ""; position: absolute; left: 150px; top: 8px; bottom: 8px; width: 1px; background: var(--line); }
-.hist__era { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 0 clamp(28px, 4vw, 56px); padding-bottom: clamp(34px, 4.5vw, 56px); position: relative; }
-.hist__era::after { content: ""; position: absolute; left: 146px; top: 9px; width: 9px; height: 9px; border-radius: 50%; background: var(--navy); box-shadow: 0 0 0 5px var(--bg-soft); }
-.hist__era:last-child { padding-bottom: 0; }
-.hist__era:last-child::after { background: var(--green); }
-.hist__when span { display: block; padding-right: 24px; text-align: right; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
-.hist__era:first-child .hist__when span { font-size: 30px; letter-spacing: -.02em; color: var(--navy); font-weight: 600; padding-top: 0; line-height: 1; }
-.hist__body { padding-left: 0; }
-.hist__body h3 { margin: 0 0 8px; font-size: clamp(22px, 2.2vw, 30px); font-weight: 500; letter-spacing: -.02em; }
-.hist__body p { margin: 0; max-width: 62ch; color: var(--ink-2); }
-.hist__phs { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
-.hist__ph { padding: 0; border: 0; background: #fff; border-radius: 14px; overflow: hidden; cursor: zoom-in; height: clamp(150px, 16vw, 220px); box-shadow: 0 24px 40px -30px rgba(13, 20, 36, .55); }
-.hist__ph img { height: 100%; width: auto; display: block; filter: saturate(.9); transition: transform .6s var(--ease), filter .4s; }
-.hist__ph:hover img { transform: scale(1.04); filter: none; }
-.hist__archive { margin-top: clamp(44px, 6vw, 72px); border-top: 1px solid var(--line); padding-top: 22px; }
-.hist__k { margin: 0 0 14px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-.hist__strip { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: thin; padding-bottom: 6px; }
-.hist__ph--sm { flex: none; height: 110px; border-radius: 10px; box-shadow: none; }
-@media (max-width: 760px) {
-  .hist::before { left: 4px; }
-  .hist__era { grid-template-columns: 1fr; padding-left: 26px; }
-  .hist__era::after { left: 0; }
-  .hist__when span, .hist__era:first-child .hist__when span { text-align: left; padding: 0 0 6px; }
-  .hist__ph { height: 130px; }
+/* ── our journey: big alternating chapters on a spine that fills as you read ── */
+.jr__head { max-width: 780px; margin: 0 auto clamp(48px, 7vw, 96px); text-align: center; }
+.jr__head .lede { margin: 18px auto 0; }
+.jr { list-style: none; margin: 0; padding: 0; position: relative; }
+.jr::before, .jr::after { content: ""; position: absolute; left: 50%; top: 0; width: 2px; margin-left: -1px; border-radius: 2px; }
+.jr::before { bottom: 0; background: var(--line); }
+.jr::after { height: calc(var(--jr, 0) * 100%); background: linear-gradient(180deg, #1e2a52, #2e5e78 60%, #8fb40d); }
+.jr__ch { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 110px); align-items: center; padding: clamp(28px, 4vw, 54px) 0; }
+.jr__ch::before { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #fff; border: 2px solid var(--navy); z-index: 1; }
+.jr__ch:last-child::before { border-color: var(--green); background: var(--green); }
+.jr__ch:nth-child(even) .jr__big { order: 2; }
+.jr__big { margin: 0; border-radius: 22px; overflow: hidden; background: var(--bg-soft); box-shadow: 0 40px 70px -46px rgba(13, 20, 36, .6); }
+.jr__big img, .jr__btn img { display: block; width: 100%; height: clamp(260px, 30vw, 440px); object-fit: cover; }
+.jr__btn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; overflow: hidden; border-radius: inherit; }
+.jr__btn img { transition: transform .9s var(--ease); }
+.jr__btn:hover img { transform: scale(1.035); }
+.jr__txt { max-width: 470px; }
+.jr__ch:nth-child(odd) .jr__txt { justify-self: start; }
+.jr__ch:nth-child(even) .jr__txt { justify-self: end; }
+.jr__n { display: block; font-size: clamp(54px, 6vw, 88px); font-weight: 600; letter-spacing: -.05em; line-height: .9; background: var(--brand); -webkit-background-clip: text; background-clip: text; color: transparent; opacity: .9; }
+.jr__when { display: block; margin: 14px 0 6px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--green); }
+.jr__txt h3 { margin: 0 0 12px; font-size: clamp(24px, 2.4vw, 34px); font-weight: 500; letter-spacing: -.025em; line-height: 1.15; }
+.jr__txt p { margin: 0; color: var(--ink-2); font-size: 16.5px; line-height: 1.7; }
+.jr__inset { margin-top: 22px; width: min(260px, 70%); border-radius: 14px; overflow: hidden; box-shadow: 0 24px 40px -30px rgba(13, 20, 36, .6); }
+.jr__inset .jr__btn img { height: 170px; }
+.jr__more { margin-top: clamp(60px, 8vw, 110px); }
+.jr__more-t { margin: 0 0 20px; font-size: clamp(22px, 2vw, 28px); font-weight: 500; letter-spacing: -.02em; }
+.jr__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.jr__tile { padding: 0; border: 0; border-radius: 16px; overflow: hidden; cursor: zoom-in; background: var(--bg-soft); }
+.jr__tile img { display: block; width: 100%; height: clamp(170px, 17vw, 250px); object-fit: cover; transition: transform .8s var(--ease); }
+.jr__tile:hover img { transform: scale(1.04); }
+@media (max-width: 860px) {
+  .jr::before, .jr::after { left: 6px; }
+  .jr__ch { grid-template-columns: 1fr; gap: 22px; padding-left: 30px; }
+  .jr__ch::before { left: 7px; top: 34px; }
+  .jr__ch:nth-child(even) .jr__big { order: 0; }
+  .jr__ch:nth-child(even) .jr__txt, .jr__ch:nth-child(odd) .jr__txt { justify-self: start; }
+  .jr__head { text-align: left; margin-left: 0; }
+  .jr__head .lede { margin-left: 0; }
+  .jr__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
