@@ -137,3 +137,7 @@
   .partners__grid { grid-template-columns: 1fr; }
   .partners__grid li { border-left: 0; padding-left: 0; }
 }
+.partners__grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.partners__logo { display: flex; align-items: center; height: clamp(44px, 4.4vw, 60px); }
+.partners__logo img { height: 100%; width: auto; max-width: 220px; object-fit: contain; }
+@media (max-width: 760px) { .partners__grid--3 { grid-template-columns: 1fr; } .partners__grid--3 li { border-left: 0; padding-left: 0; } }

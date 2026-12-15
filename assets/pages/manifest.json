@@ -1060,5 +1060,35 @@
 "h": 720,
 "tw": 720,
 "th": 324
+},
+"turnkey/glove-boxes": {
+"w": 1152,
+"h": 864,
+"tw": 720,
+"th": 540
+},
+"turnkey/scrubber-skid": {
+"w": 1200,
+"h": 1600,
+"tw": 540,
+"th": 720
+},
+"turnkey/fume-enclosure": {
+"w": 1600,
+"h": 1200,
+"tw": 720,
+"th": 540
+},
+"turnkey/pp-tank": {
+"w": 1200,
+"h": 1600,
+"tw": 540,
+"th": 720
+},
+"turnkey/pp-furniture": {
+"w": 1280,
+"h": 460,
+"tw": 720,
+"th": 259
 }
 }
