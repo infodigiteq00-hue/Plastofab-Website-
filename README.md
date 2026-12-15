@@ -39,6 +39,12 @@ The tank is modelled on a client's FRP tank (their photo showed it lying down wi
   - The background is navy and lime ink billowing through water. It is a small real-time fluid simulation (`js/ink.js`), not a video. With reduced motion or without WebGL 2, a still frame (`assets/ink-still.webp`) is shown instead.
   - The quote form opens the visitor's email app pre-filled (`js/callback.js`).
 
+## On every page
+
+- **Inquiry chatbot** (`js/chat.js`, styles in `css/assist.css`): a button at the bottom right opens a short questionnaire (industry, product, media, material with a suggestion, size, standards, timeline, contact). The visitor sends it on WhatsApp or by email to +91 98241 10409 / info@plasto-fab.com; "Call our team" dials the same number. Any element with `data-open-chat` opens it.
+- **Scroll cue** (`js/scroll-cue.js`): "Scroll down to see more" at the bottom; near the end of the page it turns into "Back to top".
+- Both are added in `pages/_layout.html` and by hand in `index.html`.
+
 ## The inner pages
 
 Every topic on plasto-fab.com and the Wix site has its own page, each with its own look. They share the header (dropdown menu, full-screen menu on phones) and the footer.
@@ -48,8 +54,8 @@ Every topic on plasto-fab.com and the Wix site has its own page, each with its o
 | All Products | `products.html` | The full catalogue by family, with a sticky chip index; with a mouse, the photo you point at grows to show itself whole while the others slide smaller; photos open a full-screen viewer |
 | Sewage Treatment | `water-treatment.html` | A dark underwater page: light rays and bubbles, three glasses of water clearing (raw → EC → settled), the six-step treatment path traced by a droplet, gauges, a 20 KLD example table, the 12 installed plants with their capacities, and a photo strip |
 | Materials | `materials.html` | A fanned deck of material samples; a table of 12 tiles that look like the real sheet (PP satin, HDPE gloss, PVC matte, glass-fibre twill for FRP, dual laminates with the liner over the FRP), CSS textures only (`.tex-*` in `css/pages.css`: each sets `--c1`/`--c2` and `--gloss`); a dual-laminate wall that explodes into its layers |
-| Fabrication | `fabrication.html` | The main page: a hero of slowly changing shop photos; turnkey systems as a photo bento; the job step by step (the stepper); fewer joints drawn out; the works, machines and a photo strip; DVS, Wegener & Widos, ISO and testing; the materials as swatches; field service |
-| About Us | `about.html` | A giant 1992; a scroll panorama of the works; the founder and Jhanu Pandya; "Where we come from", a timeline from the first shed to the next generation with an archive strip (`assets/pages/history/`, from the client's Drive OLD:ARCHIVAL folder); a night map of NH 48 that draws itself out of Ankleshwar; what we do as a stepper (material, design, manufacturing, inspect, dispatch); mission, vision and values; figures that count up |
+| Fabrication | `fabrication.html` | The main page: a hero of slowly changing shop photos; turnkey systems as a photo bento; the job step by step (the stepper); fewer joints drawn out; the works, machines and a photo strip; SIMONA, Wegener and Widos as logos (`assets/partners/`), ISO and testing; the materials as swatches; field service |
+| About Us | `about.html` | A giant 1992; a scroll panorama of the works; the founder and Jahnu Pandya (no monogram badges); "Then and now", two drag-to-compare photo pairs (built by hand → built with machines, basic testing → a top-notch facility) that sweep from the old photo to the new one on first view (`[data-cmp]` in `js/pages/about.js`), and one closing line; a night map of NH 48 that draws itself out of Ankleshwar; what we do as a stepper (material, design, manufacturing, inspect, dispatch); mission, vision and values; figures that count up |
 | Clients | `clients.html` | Big counters; a wall of 28 logos that turn in tile by tile, in colour on hover |
 | Careers | `careers.html` | Drifting values words, a pencil-sketch team illustration (`assets/pages/careers/`, made in ChatGPT; more were planned) and a CV form |
 | Contact Us | `contact.html` | A live "Open now / Closed" panel in India time; works address with a map link; phone numbers and emails; a form |

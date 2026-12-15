@@ -48,10 +48,23 @@ CATALOGUE = [
      ['We design, engineer, build, erect and commission complete systems, not only single pieces of equipment: one supplier from the first drawing to the plant running on site.',
       'A scrubber system arrives with its blower, pumps and ducting; a sewage treatment plant arrives skid-mounted. We take on piping work at site, FRP lining of existing equipment as part of the job, and return for field service, repair and installation.'],
      [('One supplier', 'design to commissioning'), ('Site work', 'erection and piping'), ('Field service', 'repair and installation')],
-     ['Scrubber systems', 'Sewage treatment plants', 'Tank farms', 'Site piping', 'FRP lining'],
-     ['site/misc/PVC-Horizontal-scrubber-and-fan-combo', 'wix/sewage-plant/02', 'wix/home/05', 'wix/scrubbing-system/06', 'site/products/frp-lining--20150310_092654',
-      'wix/storage-tanks/02', 'wix/sewage-plant/00']),
+     ['Scrubber systems', 'Sewage treatment plants', 'Enclosures and glove boxes', 'PP plant furniture', 'Tank farms', 'Site piping', 'FRP lining'],
+     # turnkey jobs from the client's Drive (2026-12); pp-tank sits 4th so the 4th tile on phones is not a thin strip
+     ['turnkey/scrubber-skid', 'turnkey/fume-enclosure', 'turnkey/glove-boxes', 'turnkey/pp-tank', 'turnkey/pp-furniture',
+      'site/misc/PVC-Horizontal-scrubber-and-fan-combo', 'wix/sewage-plant/02']),
 ]
+
+
+# photo descriptions shown in the full-screen viewer (others use the category name)
+ALT = {
+    'turnkey/scrubber-skid': 'Twin-column PP scrubber skid with pumps and piping, assembled in our works',
+    'turnkey/fume-enclosure': 'A large PP enclosure with hoppers, erected on its steel structure',
+    'turnkey/glove-boxes': 'PP glove boxes with cabinets, built for a client plant',
+    'turnkey/pp-furniture': 'PP workstations and storage cabinets delivered to a multinational client',
+    'turnkey/pp-tank': 'A PP storage vessel finished and branded for the client',
+    'site/misc/PVC-Horizontal-scrubber-and-fan-combo': 'PVC horizontal scrubber and fan combination',
+    'wix/sewage-plant/02': 'Skid-mounted sewage treatment plant',
+}
 
 
 # the photo each category leads with (its most typical piece), then the rest
@@ -82,7 +95,7 @@ def blocks(root):
     secs, chips = [], []
     for i, (key, name, tone, kicker, text, facts, items, folders) in enumerate(CATALOGUE):
         ph = [p for f in folders for p in photos(man, f)]
-        album = esc(json.dumps([{'src': p['src'], 'thumb': p['thumb'], 'alt': name} for p in ph]))
+        album = esc(json.dumps([{'src': p['src'], 'thumb': p['thumb'], 'alt': ALT.get(p['src'][len('assets/pages/'):-len('.webp')], name)} for p in ph]))
         shown = ph[:5]
         tiles = ''.join(
             f'<button type="button" class="cat__ph{" cat__ph--big" if j == 0 else ""}" style="--ph:url(/{p["thumb"]})" data-lightbox="{album}" data-lightbox-title="{esc(name)}" data-lightbox-start="{j}" aria-label="{esc(name)}: photo {j + 1} of {len(ph)}">'
