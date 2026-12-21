@@ -4,9 +4,9 @@
      1. the real logo turns into a printed thermoplastic sheet
      2. the sheet rolls into a cylinder, and the seam is extrusion-welded
         (a hot bead runs up the joint)
-     3. a domed head and a flat, gusseted base form and it becomes an upright
-        FRP storage tank (after a client's job): stiffener bands, a top manway
-        and nozzles, a side manhole and outlet. It turns once, then sets low
+     3. a flat top and a flat, gusseted base form and it becomes an upright
+        PP-H thermoplastic storage tank: six stiffener bands, a small manway
+        and nozzles on top, flanged side nozzles near the foot. It turns once, then sets low
         like a horizon for the statement
      4. Thermoplastics: the tank takes on each material in turn
         (PP-H, HDPE, PVC-U, CPVC, PVDF, ECTFE) and its ring seams weld
@@ -29,14 +29,14 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // the tank, in logo widths: the logo covers 40% of the sheet it is printed on
 const SHEET_W = 2.5;
 const R = SHEET_W / TAU;          // radius once rolled
-const SHELL_H = 2.6 * R;          // straight shell: squat, so the tank reads wide
-// stiffener bands, and the panel between the top two where the logo sits
-const BANDS = [0.42, 0.06, -0.18, -0.42].map(f => f * SHELL_H);
+const SHELL_H = 4.2 * R;          // straight shell: a tall vertical storage tank, about twice as high as it is wide
+// six evenly spaced stiffener bands, and the panel between the top two where the logo sits
+const BANDS = [0.44, 0.26, 0.08, -0.1, -0.28, -0.44].map(f => f * SHELL_H);
 const LOGO_Y = (BANDS[0] + BANDS[1]) / 2;
 // horizontal course seams (they weld in the thermoplastics section), kept below the logo panel
-const SEAMS = [-0.06, -0.3].map(f => f * SHELL_H);
-const HEAD = 0.42 * R;            // depth of each dished head
-const SKIRT = 0.34 * R;           // flat-bottomed base under the bottom head
+const SEAMS = [0.17, -0.01].map(f => f * SHELL_H);
+const HEAD = 0.045 * R;           // flat heads: only a slight crown
+const SKIRT = 0.1 * R;            // short skirt down to the base plate
 const GROUND = -(SHELL_H / 2 + 0.55 * HEAD + SKIRT);
 const TOP = SHELL_H / 2 + HEAD + 0.12 * R;   // top of the manway on the dome
 // the tank's box: manway to ground, gusset to gusset
@@ -56,7 +56,7 @@ const MATERIALS = [
   [0.93, 0.91, 0.86, 0.30],   // PVDF: natural ivory
   [0.90, 0.90, 0.86, 0.32],   // ECTFE: off-white
 ];
-const CLIENT = [0.47, 0.58, 0.64, 0.28];   // the client's tank: glossy blue-grey FRP (it opens in this)
+const CLIENT = [0.80, 0.78, 0.71, 0.42];   // PP-H: pebble grey-beige, satin (the tank opens in this)
 const FRP = [0.4, 0.52, 0.58];     // the wound laminate: the same blue-grey, a shade deeper
 const LIME = [0.66, 0.78, 0.02];   // brand lime, for the winding front
 
@@ -133,7 +133,7 @@ const tankVert = `
 
 const tankFrag = `
   uniform sampler2D uLogo; uniform float uLogoA, uSheet, uWeld, uRing, uWind, uR, uShellH, uHeads, uFade, uBend, uRough, uLogoY, uGrowF;
-  uniform vec4 uBands; uniform vec2 uSeams;
+  uniform float uBands[6]; uniform vec2 uSeams;
   uniform vec3 uShell, uFrp, uLime;
   varying vec3 vLocal; varying vec3 vN; varying vec2 vSheet; varying float vTheta; varying vec3 vWorld;
   ${NOISE} ${LIGHT}
@@ -144,7 +144,9 @@ const tankFrag = `
     vec3 up = vec3(0.0, 1.0, 0.0), T = normalize(cross(up, n) + vec3(1e-4, 0.0, 0.0));
 
     // the printed logo: its own rectangle, centred on the sheet, then riding up into the panel between the top bands as the sheet grows
-    vec2 luv = vec2(vSheet.x + 0.5, (vSheet.y - uLogoY * uGrowF) / uLogoA + 0.5);
+    // on the finished tank it prints at 70%, so it sits on the face you see instead of wrapping out of view
+    float lS = mix(1.0, 0.7, uGrowF);
+    vec2 luv = vec2(vSheet.x / lS + 0.5, (vSheet.y - uLogoY * uGrowF) / (uLogoA * lS) + 0.5);
     vec4 logo = (luv.x > 0.0 && luv.x < 1.0 && luv.y > 0.0 && luv.y < 1.0) ? texture2D(uLogo, luv) : vec4(0.0);
 
     // a real sheet: faint mottling, slightly darker toward the foot, and gentle waviness in the reflections
@@ -165,11 +167,9 @@ const tankFrag = `
     base = mix(base, base * 0.96, bead); rough = mix(rough, 0.22, bead);
 
     // stiffener rings throw a soft shadow on the shell just above and below them
-    float dr = min(min(abs(y - uBands.x), abs(y - uBands.y)), min(abs(y - uBands.z), abs(y - uBands.w)));
+    float dr = 1e3;
+    for (int i = 0; i < 6; i++) dr = min(dr, abs(y - uBands[i]));
     ao *= 1.0 - 0.32 * exp(-max(dr - 0.012, 0.0) / 0.02) * step(0.012, dr) * uHeads;
-    // and the gas outlet shades the top of the head round its foot
-    float rAx = length(vLocal.xz);
-    ao *= 1.0 - 0.3 * exp(-max(rAx - 0.3 * uR, 0.0) / 0.025) * step(hs, y) * uHeads;
 
     // the fresh weld is still hot: a glow just behind the head of the bead
     float headY = mix(-hs, hs, uWeld), hot = 0.0;
@@ -178,7 +178,7 @@ const tankFrag = `
     hot = max(hot, (1.0 - smoothstep(0.0, 0.05, abs(rs))) * exp(-max(ringHead - vTheta, 0.0) * 1.6) * step(vTheta, ringHead) * step(0.001, uRing) * step(uRing, 0.999));
 
     // glass fibre wound on, bottom to top: a glossy resin laminate with the winding pattern beneath
-    float yN = (y + hs + 0.42 * uR * uHeads) / (uShellH + 0.84 * uR * uHeads);
+    float yN = (y + hs + 0.045 * uR * uHeads) / (uShellH + 0.09 * uR * uHeads);
     float front = uWind * 1.08 - 0.04;
     float wound = (1.0 - smoothstep(front - 0.02, front, yN)) * step(0.001, uWind);
     if (wound > 0.0) {
@@ -283,7 +283,7 @@ async function init() {
     uSheetW: { value: SHEET_W }, uSheetH: { value: logoA }, uR: { value: R }, uShellH: { value: SHELL_H }, uHead: { value: HEAD },
     uShell: { value: shell }, uFrp: { value: new THREE.Vector3(...FRP) }, uLime: { value: new THREE.Vector3(...LIME) },
     uRough: { value: CLIENT[3] }, uLogoY: { value: LOGO_Y }, uGrowF: { value: 0 },
-    uBands: { value: new THREE.Vector4(...BANDS) }, uSeams: { value: new THREE.Vector2(...SEAMS) },
+    uBands: { value: BANDS }, uSeams: { value: new THREE.Vector2(...SEAMS) },
   };
   const tank = new THREE.Mesh(tankGeometry(220, 60, 18), new THREE.ShaderMaterial({
     uniforms: TU, vertexShader: tankVert, fragmentShader: tankFrag, side: THREE.DoubleSide, transparent: true,
@@ -319,13 +319,12 @@ async function init() {
   };
   const domeY = d => HEAD * Math.sqrt(Math.max(0, 1 - (d / R) ** 2));   // height of the top head at a distance from the axis
 
-  // top head: a manway with a bolted cover, two small nozzles and two lifting lugs
+  // flat top: a small manway near the back, a vent nozzle and an inlet near the front edge
   const top = new THREE.Group();
-  const manway = nozzle(0.2 * R, 0.1 * R, true); manway.position.y = domeY(0) - 0.04 * R; top.add(manway);
-  [[0.6, 0.22, 0.07, 0.18, true], [-0.5, -0.42, 0.06, 0.15, true]].forEach(([x, z, r, l, blind]) => {
-    const n = nozzle(r * R, l * R, blind); n.position.set(x * R, domeY(Math.hypot(x, z) * R) - 0.02 * R, z * R); top.add(n);
+  const manway = nozzle(0.16 * R, 0.12 * R, true); manway.position.set(-0.15 * R, domeY(0.35 * R) - 0.01 * R, -0.32 * R); top.add(manway);
+  [[0.55, 0.45, 0.07, 0.2, true], [-0.55, 0.35, 0.05, 0.14, false]].forEach(([x, z, r, l, blind]) => {
+    const n = nozzle(r * R, l * R, blind); n.position.set(x * R, domeY(Math.hypot(x, z) * R) - 0.01 * R, z * R); top.add(n);
   });
-  [-1, 1].forEach(sd => top.add(mesh(new THREE.BoxGeometry(0.03 * R, 0.14 * R, 0.13 * R), partMat, sd * 0.8 * R, domeY(0.8 * R) + 0.03 * R, 0.05 * R)));
 
   // bottom: the shell carries straight down to a flat base plate, held down by gusset lugs all round
   const bottom = new THREE.Group();
@@ -333,35 +332,30 @@ async function init() {
   bottom.add(mesh(cylG(R * 1.004, BASE, 120, true), partMat, 0, -BASE / 2 + 0.01, 0));
   const ringProfile = (r0, r1, h) => [new THREE.Vector2(r0, -h / 2), new THREE.Vector2(r1, -h / 2), new THREE.Vector2(r1, h / 2), new THREE.Vector2(r0, h / 2), new THREE.Vector2(r0, -h / 2)];
   bottom.add(mesh(new THREE.LatheGeometry(ringProfile(0.98 * R, 1.13 * R, 0.04 * R), 120), partMat, 0, -BASE + 0.02 * R, 0));
-  const gusset = new THREE.Shape([new THREE.Vector2(0, 0), new THREE.Vector2(0.12 * R, 0), new THREE.Vector2(0, 0.28 * R)]);
-  const gussetG = new THREE.ExtrudeGeometry(gusset, { depth: 0.022 * R, bevelEnabled: false }); gussetG.translate(0, 0, -0.011 * R);
-  for (let i = 0; i < 12; i++) {
-    const a = (i + 0.5) / 12 * TAU, h = new THREE.Group();
+  const gusset = new THREE.Shape([new THREE.Vector2(0, 0), new THREE.Vector2(0.17 * R, 0), new THREE.Vector2(0, 0.42 * R)]);
+  const gussetG = new THREE.ExtrudeGeometry(gusset, { depth: 0.03 * R, bevelEnabled: false }); gussetG.translate(0, 0, -0.015 * R);
+  for (let i = 0; i < 8; i++) {
+    const a = (i + 0.5) / 8 * TAU, h = new THREE.Group();
     h.position.set(Math.sin(a) * R, -BASE + 0.04 * R, Math.cos(a) * R); h.rotation.y = a - Math.PI / 2;
     h.add(mesh(gussetG, partMat)); bottom.add(h);
   }
 
-  // the shell: four raised stiffener bands with the logo in the panel between the top two, a side manhole, an outlet, a nameplate (the course seams between them weld in the thermoplastics section)
+  // the shell: six raised stiffener bands with the logo in the panel between the top two, flanged side nozzles near the foot, a nameplate (the course seams between them weld in the thermoplastics section)
   const body = new THREE.Group();
-  const rings = BANDS.map(y => { const m = mesh(new THREE.LatheGeometry(ringProfile(R * 0.995, R * 1.05, 0.09 * R), 160), partMat, 0, y, 0); body.add(m); return m; });
+  const rings = BANDS.map(y => { const m = mesh(new THREE.LatheGeometry(ringProfile(R * 0.995, R * 1.045, 0.075 * R), 160), partMat, 0, y, 0); body.add(m); return m; });
   const onShell = (theta, y, child, out = 0) => {   // stands a part on the shell, pointing outward
     const h = new THREE.Group(); h.position.set(Math.sin(theta) * (R + out), y, Math.cos(theta) * (R + out)); h.rotation.y = theta;
     child.rotation.x = Math.PI / 2; h.add(child); body.add(h); return h;
   };
-  // a manhole with a bolted cover and handle, and a drain/outlet nozzle near the base
-  const manhole = () => {
-    const g = nozzle(0.13 * R, 0.1 * R, true);
-    const hd = new THREE.Mesh(new THREE.TorusGeometry(0.06 * R, 0.009 * R, 8, 20, Math.PI), steelMat);
-    hd.rotation.y = Math.PI / 2; hd.position.y = 0.1 * R + 0.13 * R * 0.34 * 1.05; g.add(hd); return g;
-  };
-  const sideNozzles = [onShell(1.35, -SHELL_H * 0.3, manhole(), -0.02 * R), onShell(-0.5, -SHELL_H * 0.3, nozzle(0.07 * R, 0.16 * R, true), -0.02 * R)];
+  // a flanged outlet near the foot on the right, and a smaller drain nozzle at the front left
+  const sideNozzles = [onShell(1.3, -SHELL_H * 0.36, nozzle(0.1 * R, 0.2 * R, true), -0.02 * R), onShell(-0.55, -SHELL_H * 0.36, nozzle(0.06 * R, 0.15 * R, true), -0.02 * R)];
   // nameplate, riveted stainless
   const plateTex = (() => {
     const c = document.createElement('canvas'); c.width = 512; c.height = 320; const g = c.getContext('2d');
     g.fillStyle = '#c9ccd0'; g.fillRect(0, 0, 512, 320);
     g.strokeStyle = '#8d9298'; g.lineWidth = 8; g.strokeRect(14, 14, 484, 292);
     g.fillStyle = '#2b3140'; g.font = '600 64px Poppins, Arial, sans-serif'; g.textAlign = 'center'; g.fillText('PLASTO-FAB', 256, 120);
-    g.font = '400 34px Poppins, Arial, sans-serif'; g.fillText('FRP STORAGE TANK · ANKLESHWAR', 256, 180);
+    g.font = '400 34px Poppins, Arial, sans-serif'; g.fillText('PP-H STORAGE TANK · ANKLESHWAR', 256, 180);
     g.fillRect(70, 215, 372, 3); g.fillRect(70, 250, 372, 3);
     [[36, 36], [476, 36], [36, 284], [476, 284]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 10, 0, TAU); g.fillStyle = '#9aa0a7'; g.fill(); });
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.NoColorSpace; t.anisotropy = 4; return t;
@@ -373,7 +367,7 @@ async function init() {
       void main(){ vec3 b = texture2D(uMap, vUv).rgb; vec3 n = normalize(vN), v = normalize(cameraPosition - vWorld);
         gl_FragColor = vec4(tone(shade(b, n, v, 0.32, 0.65, 1.0)), 1.0); }`,
   }));
-  const pa = 0; plate.position.set(Math.sin(pa) * (R + 0.004), -SHELL_H * 0.12, Math.cos(pa) * (R + 0.004)); plate.rotation.y = pa;
+  const pa = 0; plate.position.set(Math.sin(pa) * (R + 0.004), -SHELL_H * 0.19, Math.cos(pa) * (R + 0.004)); plate.rotation.y = pa;
   body.add(plate);
 
   top.position.y = SHELL_H / 2; bottom.position.y = -SHELL_H / 2;

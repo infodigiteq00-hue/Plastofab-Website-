@@ -68,7 +68,7 @@ ALT = {
 
 
 # the photo each category leads with (its most typical piece), then the rest
-LEAD = {'wix/storage-tanks': ['21', '18', '12', '19', '00'], 'wix/scrubbing-system': ['01', '00', '02'], 'wix/reaction-vessels': ['04', '03'],
+LEAD = {'drive/thermo-tanks': ['06', '09', '04', '08', '03'], 'wix/storage-tanks': ['21', '18', '12', '19', '00'], 'wix/scrubbing-system': ['01', '00', '02'], 'wix/reaction-vessels': ['04', '03'],
         'wix/vacuum-receiver': ['04', '05', '00'], 'wix/centrifugal-blower': ['00', '01', '03'], 'wix/ducting': ['05', '01', '04']}
 
 
